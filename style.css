@@ -1,0 +1,150 @@
+:root{
+  --bg1:#041226;
+  --bg2:#071535;
+  --neon-1:#7efcdb;
+  --neon-2:#7aa2ff;
+  --accent:#ff7acc;
+  --glass-rgba: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --card-radius:18px;
+  --glass-blur:12px;
+  --max-width:1100px;
+  color-scheme: dark;
+  --text:#e9f1ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 100%);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Background canvas */
+.bg-canvas{
+  position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;
+}
+
+/* App container */
+.app{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 18px}
+
+/* Pages */
+.page{width:100%;max-width:var(--max-width);margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.hidden{display:none}
+
+/* Glass card base */
+.glass{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--glass-border);
+  border-radius:var(--card-radius);
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 10px 40px rgba(2,6,20,0.6);
+}
+
+/* Welcome */
+.welcome-card{width:100%;max-width:780px;padding:36px;text-align:center;position:relative;overflow:visible}
+.logo-wrap{display:flex;justify-content:center;margin-bottom:14px}
+.glow-logo{font-size:46px;width:110px;height:110px;border-radius:26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(126,252,219,0.06), rgba(122,162,255,0.04));border:1px solid rgba(126,252,219,0.12);color:var(--neon-1);box-shadow: 0 6px 30px rgba(122,162,255,0.06), 0 0 22px rgba(126,252,219,0.08);margin:auto;transform:translateY(-8px);animation: logo-pulse 2.5s ease-in-out infinite;border:none;cursor:pointer}
+.glow-logo i{font-size:36px}
+
+/* Typewriter */
+.typewriter{font-family:"Poppins","Inter";font-weight:700;font-size:26px;letter-spacing:0.2px;margin:6px 0 8px 0;min-height:36px}
+.typewriter::after{content:'';display:inline-block;width:2px;height:28px;background:var(--neon-1);margin-left:8px;vertical-align:middle;animation:blinkCaret 0.9s steps(2) infinite}
+@keyframes blinkCaret{50%{opacity:0}}
+
+/* Input row */
+.input-row{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px 0}
+.input-row input{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);min-width:220px;background:transparent;color:inherit;font-size:15px;outline:none}
+.btn{cursor:pointer;padding:10px 14px;border-radius:10px;border:none;background:transparent;color:inherit;font-weight:600}
+.btn.small{padding:8px 10px;font-size:14px;border-radius:8px}
+.btn.big{padding:12px 16px;border-radius:12px}
+.btn-glow{background:linear-gradient(90deg,var(--neon-2), var(--neon-1));color:#041226;box-shadow: 0 6px 30px rgba(122,162,255,0.12), 0 0 24px rgba(126,252,219,0.08);transform:translateY(0);transition:transform .18s ease}
+.btn-glow:active{transform:translateY(2px)}
+.btn.warn{background:linear-gradient(90deg,#ff8aa0,#ff7a7a);color:#041226}
+
+/* Switch */
+.welcome-actions{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+.switch{position:relative;display:inline-block;width:52px;height:30px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.06);border-radius:30px;border:1px solid rgba(255,255,255,0.04)}
+.slider:before{content:"";position:absolute;height:22px;width:22px;left:4px;top:4px;background:white;border-radius:50%;transition:0.3s}
+.switch input:checked + .slider{background:linear-gradient(90deg,var(--neon-1),var(--neon-2))}
+.switch input:checked + .slider:before{transform:translateX(22px)}
+
+/* Onboarding tip */
+.onboard-tip{display:block;margin-top:14px;color:rgba(233,241,255,0.75);font-size:13px}
+
+/* Topbar for generator */
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;margin-bottom:20px}
+.topbar .greeting{font-weight:700;font-size:18px}
+.top-actions{display:flex;gap:12px;align-items:center}
+
+/* Progress */
+.progress-container{display:flex;flex-direction:column;align-items:flex-end;min-width:160px}
+.progress-bar-outer{width:160px;height:10px;border-radius:8px;padding:3px}
+.progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--neon-1),var(--neon-2));width:0;box-shadow:0 6px 18px rgba(122,162,255,0.08)}
+.progress-container small{font-size:12px;color:rgba(233,241,255,0.7)}
+
+/* Main layout */
+.main-area{display:flex;gap:18px;width:100%}
+.idea-card{flex:1;min-height:320px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.idea-card .emoji{font-size:48px;margin-bottom:12px;filter: drop-shadow(0 8px 18px rgba(122,162,255,0.06))}
+.idea-text{font-weight:600;font-size:20px;text-align:center;padding:0 12px;min-height:66px;transition:transform .25s ease}
+.card-meta{width:100%;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.idea-card .tags{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Sidebar */
+.sidebar{width:280px;padding:18px;min-height:260px}
+.liked-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.liked-tag{padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04);display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.sidebar-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* Floating layer for hearts/confetti */
+.floating-layer{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.float-heart{position:absolute;pointer-events:none;will-change:transform,opacity;}
+
+/* Thank you */
+.thank-card{width:100%;max-width:760px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.thanks-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.thank-card h2{position:relative;z-index:2;margin-top:24px}
+.summary{position:relative;z-index:2;margin-top:12px;text-align:left}
+.summary-liked-list{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+
+/* Badges */
+.badges{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.badge{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:8px;font-weight:600}
+
+/* Animations */
+@keyframes logo-pulse{0%{transform:translateY(-8px) scale(1)}50%{transform:translateY(-6px) scale(1.03)}100%{transform:translateY(-8px) scale(1)}}
+@keyframes shimmer{100%{transform:translateX(120%)}} 
+
+.card-enter{animation: cardEnter .65s cubic-bezier(.2,.9,.2,1)}
+@keyframes cardEnter{
+  0%{transform:translateY(18px) rotateX(10deg);opacity:0}
+  60%{transform:translateY(-6px) rotateX(0);opacity:1}
+  100%{transform:translateY(0) rotateX(0)}
+}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);transform:translateX(-120%);animation:shimmer 1.3s linear}
+.slide-away{animation: slideAway .42s ease forwards}
+@keyframes slideAway{0%{transform:translateX(0);opacity:1}100%{transform:translateX(120%) rotate(8deg);opacity:0}}
+
+/* Toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;padding:12px 18px;border-radius:12px;background:rgba(2,6,12,0.7);color:var(--text);z-index:9999;font-weight:700;border:1px solid rgba(255,255,255,0.04)}
+
+/* small responsive */
+@media (max-width:900px){
+  .main-area{flex-direction:column}
+  .sidebar{width:100%}
+  .welcome-card{padding:20px}
+}
+
+kbd{background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 6px;font-size:12px;border:1px solid rgba(255,255,255,0.04)}
+ 

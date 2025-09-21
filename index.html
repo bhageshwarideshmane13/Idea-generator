@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Idea Generator — Neon</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background canvas -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="app" role="application">
+    <!-- Welcome / Login Page -->
+    <section id="welcome-page" class="page welcome-page">
+      <div class="welcome-card glass" role="region" aria-label="Welcome">
+        <div class="logo-wrap">
+          <button id="logo-btn" class="glow-logo" title="Idea Generator" aria-label="Logo">
+            <i class="fa-solid fa-lightbulb"></i>
+          </button>
+        </div>
+
+        <h1 id="typewriter" class="typewriter" aria-live="polite"></h1>
+
+        <p id="welcome-sub" class="muted">Create unlimited creative ideas — procedural and playful ✨</p>
+
+        <div class="input-row">
+          <input id="username-input" type="text" placeholder="Enter your name..." aria-label="Username">
+          <button id="start-btn" class="btn btn-glow" aria-label="Start">Start</button>
+        </div>
+
+        <div class="welcome-actions">
+          <label class="switch" title="Toggle theme">
+            <input id="theme-toggle" type="checkbox" aria-label="Toggle theme">
+            <span class="slider"></span>
+          </label>
+
+          <button id="mute-toggle" class="btn small" title="Mute/Unmute" aria-pressed="false"><i id="mute-icon" class="fa-solid fa-volume-high"></i></button>
+        </div>
+
+        <small id="onboard-tip" class="onboard-tip">Tip: Press <kbd>G</kbd> to generate, <kbd>L</kbd> to like, <kbd>S</kbd> to skip, <kbd>D</kbd> when done.</small>
+      </div>
+    </section>
+
+    <!-- Idea Generator Page -->
+    <section id="generator-page" class="page generator-page hidden" aria-hidden="true">
+      <nav class="topbar glass" role="navigation">
+        <div class="greeting" id="greeting">Hello,</div>
+
+        <div class="top-actions">
+          <div class="progress-container" title="Ideas generated this session">
+            <small>Ideas this session</small>
+            <div class="progress-bar-outer glass">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <small id="progress-text">0</small>
+          </div>
+
+          <button id="share-btn" class="btn small" title="Copy liked ideas"><i class="fa-solid fa-share-nodes"></i> Share</button>
+          <button id="export-btn" class="btn small" title="Download liked ideas"><i class="fa-solid fa-download"></i> Export</button>
+          <button id="done-btn" class="btn btn-glow" title="Done"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </nav>
+
+      <main class="main-area" role="main">
+        <div id="idea-card" class="idea-card glass" aria-live="polite" aria-atomic="true">
+          <div class="emoji" id="idea-emoji">💡</div>
+          <div class="idea-text" id="idea-text">Your next idea appears here...</div>
+
+          <div class="card-meta">
+            <div class="tags" id="idea-tags" aria-hidden="true"></div>
+            <div class="card-actions">
+              <button id="generate-btn" class="btn big btn-glow" title="Generate (G)"><i class="fa-solid fa-arrows-rotate"></i> Generate</button>
+              <button id="like-btn" class="btn big" title="Like (L)"><i class="fa-solid fa-heart"></i> Like</button>
+              <button id="skip-btn" class="btn big" title="Skip (S)"><i class="fa-solid fa-forward"></i> Skip</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar glass" role="complementary">
+          <h3>Liked Ideas</h3>
+          <div id="liked-list" class="liked-list" aria-live="polite"></div>
+
+          <div class="sidebar-actions">
+            <button id="clear-likes" class="btn small warn" title="Reset likes"><i class="fa-solid fa-trash"></i> Reset Likes</button>
+            <button id="restart-session" class="btn small" title="Restart session"><i class="fa-solid fa-rotate-left"></i> Restart</button>
+          </div>
+        </aside>
+      </main>
+
+      <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- Thank You Page -->
+    <section id="thankyou-page" class="page thankyou-page hidden" aria-hidden="true">
+      <div class="thank-card glass">
+        <canvas id="thanks-canvas" class="thanks-canvas" aria-hidden="true"></canvas>
+
+        <h2>Thank you for choosing our website. Have a nice day ❤️</h2>
+
+        <div class="summary">
+          <p><strong>Total ideas generated:</strong> <span id="summary-generated">0</span></p>
+          <p><strong>Total liked:</strong> <span id="summary-liked">0</span></p>
+          <div id="summary-liked-list" class="summary-liked-list"></div>
+        </div>
+
+        <div class="badges" id="badges-container"></div>
+
+        <div class="thank-actions">
+          <button id="thank-restart" class="btn btn-glow">Restart session</button>
+          <button id="thank-reset" class="btn warn">Reset Likes</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
